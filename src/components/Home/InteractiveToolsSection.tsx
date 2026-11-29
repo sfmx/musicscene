@@ -77,79 +77,74 @@ const MORE_FREE_TOOLS = [
 
 export default function InteractiveToolsSection() {
   return (
-    <section
-      id="interactive-tools"
-      className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 transition-colors"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest mb-3 shadow-2xs">
-            <span>Interactive Practice Gym</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-            Pick Up Your Guitar and Play
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Free browser-based tools with live microphone detection and acoustic audio playback.
-          </p>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {/* Centered Header */}
+      <div className="text-center max-w-2xl mx-auto mb-7">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest mb-2.5 shadow-2xs">
+          <span>Interactive Practice Gym</span>
         </div>
+        <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+          Pick Up Your Guitar and Play
+        </h2>
+        <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          Free browser-based tools with live microphone detection and acoustic audio playback.
+        </p>
+      </div>
 
-        {/* 4 Flagship Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {FLAGSHIP_TOOLS.map((tool) => (
-            <div
-              key={tool.id}
-              className="bg-white dark:bg-slate-900/90 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${tool.badgeClass}`}>
-                    {tool.badge}
-                  </span>
-                  <span className="text-2xl p-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    {tool.icon}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                  {tool.title}
-                </h3>
-
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                  {tool.description}
-                </p>
+      {/* 4 Flagship Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        {FLAGSHIP_TOOLS.map((tool) => (
+          <div
+            key={tool.id}
+            className="bg-white dark:bg-slate-900/90 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${tool.badgeClass}`}>
+                  {tool.badge}
+                </span>
+                <span className="text-xl p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  {tool.icon}
+                </span>
               </div>
 
-              <Link
-                href={tool.href}
-                className={`w-full py-3 px-4 rounded-xl font-bold text-sm text-center transition-all shadow-sm inline-flex items-center justify-center gap-2 ${tool.buttonClass}`}
-              >
-                <span>{tool.cta}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1.5 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                {tool.title}
+              </h3>
+
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                {tool.description}
+              </p>
             </div>
+
+            <Link
+              href={tool.href}
+              className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-center transition-all shadow-sm inline-flex items-center justify-center gap-2 ${tool.buttonClass}`}
+            >
+              <span>{tool.cta}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        ))}
+      </div>
+
+      {/* Compact More Free Tools Pill Bar */}
+      <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+          More Free Tools
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {MORE_FREE_TOOLS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors shadow-2xs"
+            >
+              {item.label}
+            </Link>
           ))}
         </div>
-
-        {/* Compact More Free Tools Pill Bar */}
-        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-            More Free Tools
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {MORE_FREE_TOOLS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors shadow-2xs"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

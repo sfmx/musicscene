@@ -4,7 +4,9 @@ import { SITE_TOOLS } from '@/data/tools-registry';
 import {
   CURATED_HOME_SONGS,
   TAB_VS_THEORY_DEMOS,
+  HOME_PAGE_CHAPTERS,
   searchHomeCatalog,
+  getAdjacentChapterIndex,
 } from '../homeShowcaseData';
 
 describe('homeShowcaseData', () => {
@@ -62,5 +64,36 @@ describe('homeShowcaseData', () => {
       expect(song.title).not.toMatch(forbidden);
       expect(song.hook).not.toMatch(forbidden);
     }
+    for (const chapter of HOME_PAGE_CHAPTERS) {
+      expect(chapter.label).not.toMatch(forbidden);
+      if (chapter.nextLabel) {
+        expect(chapter.nextLabel).not.toMatch(forbidden);
+      }
+    }
+  });
+
+  it('defines 5 ordered homepage chapters with unique IDs and sequential numbers', () => {
+    expect(HOME_PAGE_CHAPTERS.map((c) => c.id)).toEqual([
+      'hero',
+      'how-it-works',
+      'interactive-tools',
+      'song-spotlight',
+      'takeaway',
+    ]);
+    expect(HOME_PAGE_CHAPTERS.map((c) => c.number)).toEqual([
+      '01',
+      '02',
+      '03',
+      '04',
+      '05',
+    ]);
+  });
+
+  it('clamps chapter navigation in getAdjacentChapterIndex', () => {
+    expect(getAdjacentChapterIndex(0, 'next', 5)).toBe(1);
+    expect(getAdjacentChapterIndex(4, 'next', 5)).toBe(4);
+    expect(getAdjacentChapterIndex(4, 'prev', 5)).toBe(3);
+    expect(getAdjacentChapterIndex(0, 'prev', 5)).toBe(0);
+    expect(getAdjacentChapterIndex(2, 'next', 0)).toBe(0);
   });
 });

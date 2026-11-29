@@ -33,6 +33,61 @@ export interface HeroSearchResult {
   songs: SongListItem[];
 }
 
+export interface HomePageChapter {
+  id: string;
+  number: string;
+  label: string;
+  nextLabel?: string;
+}
+
+export const HOME_PAGE_CHAPTERS: HomePageChapter[] = [
+  {
+    id: 'hero',
+    number: '01',
+    label: 'Start Here',
+    nextLabel: 'See Why Tabs Leave You Stuck',
+  },
+  {
+    id: 'how-it-works',
+    number: '02',
+    label: 'Tab vs. Theory',
+    nextLabel: 'Pick Up Your Guitar & Play',
+  },
+  {
+    id: 'interactive-tools',
+    number: '03',
+    label: 'Practice Gym',
+    nextLabel: 'Start With an Iconic Song',
+  },
+  {
+    id: 'song-spotlight',
+    number: '04',
+    label: 'Song Breakdowns',
+    nextLabel: 'Grab the Free Cheat Sheet',
+  },
+  {
+    id: 'takeaway',
+    number: '05',
+    label: 'Free Cheat Sheet',
+  },
+];
+
+/**
+ * Compute clamped next/previous chapter index for homepage deck navigation.
+ */
+export function getAdjacentChapterIndex(
+  currentIndex: number,
+  direction: 'next' | 'prev',
+  total: number
+): number {
+  if (total <= 0) return 0;
+  const clampedCurrent = Math.max(0, Math.min(total - 1, currentIndex));
+  if (direction === 'next') {
+    return Math.min(total - 1, clampedCurrent + 1);
+  }
+  return Math.max(0, clampedCurrent - 1);
+}
+
 export const TAB_VS_THEORY_DEMOS: TabTheoryDemo[] = [
   {
     slug: 'hotel-california',

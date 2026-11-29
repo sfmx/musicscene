@@ -46,34 +46,31 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section
-      id="hero"
-      className="relative bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-slate-200 dark:border-slate-800 transition-colors overflow-hidden"
-    >
+    <div className="relative w-full">
       {/* Subtle Ambient Background Glow */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,_var(--tw-gradient-stops))] from-amber-500/25 via-blue-600/10 dark:via-purple-950 to-transparent" />
+      <div className="absolute -inset-y-12 inset-x-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_50%_10%,_var(--tw-gradient-stops))] from-amber-500/25 via-blue-600/10 dark:via-purple-950 to-transparent" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Headline & Search */}
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-amber-600 dark:text-amber-300 shadow-2xs mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-amber-600 dark:text-amber-300 shadow-2xs mb-4">
             <span className="flex h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
             <span>{allSongs.length} Song Breakdowns &amp; Free Guitar Tools</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-slate-900 dark:text-white">
             Stop Memorizing Tabs.
             <span className="block mt-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 dark:from-amber-400 dark:via-orange-300 dark:to-yellow-200 bg-clip-text text-transparent">
               Start Understanding What You Play.
             </span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Free interactive guitar tools, real-instrument mic practice, and song breakdowns that show you why great riffs work.
           </p>
 
           {/* Centered Search Input + Live Catalog Dropdown */}
-          <div ref={searchContainerRef} className="relative max-w-xl mx-auto mt-8">
+          <div ref={searchContainerRef} className="relative max-w-xl mx-auto mt-5">
             <div className="relative flex items-center">
               <span
                 className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 text-sm"
@@ -220,11 +217,11 @@ export default function HomeHero() {
         </div>
 
         {/* 3 "Choose Your Journey" Doors */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto mt-10 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto mt-7 text-left">
           {/* Door 1: Master a Song */}
-          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all">
             <div>
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-2.5">
                 <span className="text-2xl" aria-hidden="true">
                   🎵
                 </span>
@@ -232,10 +229,10 @@ export default function HomeHero() {
                   Learn Songs
                 </span>
               </div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1.5">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1">
                 Master a Song
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Deconstruct {allSongs.length} iconic tracks with interactive tabs and clear harmonic insights.
               </p>
             </div>
@@ -249,9 +246,9 @@ export default function HomeHero() {
           </div>
 
           {/* Door 2: Practice With Your Guitar (Featured Live Entry) */}
-          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border-2 border-amber-500/60 dark:border-amber-500/50 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all">
+          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border-2 border-amber-500/60 dark:border-amber-500/50 rounded-2xl p-5 shadow-md hover:shadow-xl transition-all">
             <div>
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-2.5">
                 <span className="text-2xl" aria-hidden="true">
                   🎤
                 </span>
@@ -259,14 +256,14 @@ export default function HomeHero() {
                   Play Live
                 </span>
               </div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1.5">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1">
                 Practice With Your Guitar
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Tune up and read real sheet music on your guitar with live microphone pitch detection.
               </p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <Link
                 href="/sight-reading"
                 className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black text-center shadow-sm transition-colors inline-flex items-center justify-center gap-1.5"
@@ -286,9 +283,9 @@ export default function HomeHero() {
           </div>
 
           {/* Door 3: Unlock Music Theory */}
-          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+          <div className="flex flex-col justify-between bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all">
             <div>
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-2.5">
                 <span className="text-2xl" aria-hidden="true">
                   💡
                 </span>
@@ -296,10 +293,10 @@ export default function HomeHero() {
                   Understand Why
                 </span>
               </div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1.5">
+              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-1">
                 Unlock Music Theory
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Skip dry textbook jargon. Learn CAGED, scales, and chord shapes visually on the neck.
               </p>
             </div>
@@ -313,6 +310,6 @@ export default function HomeHero() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

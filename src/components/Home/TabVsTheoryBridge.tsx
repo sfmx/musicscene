@@ -72,26 +72,22 @@ export default function TabVsTheoryBridge() {
   };
 
   return (
-    <section
-      id="how-it-works"
-      className="py-16 sm:py-20 bg-white dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800 transition-colors"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Header */}
-        <div className="max-w-2xl mx-auto text-center mb-10">
-          <span className="inline-block text-[11px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-3">
-            The MusicScene Difference
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-            Why Raw Tabs Leave You Stuck
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Click any chord to hear it live, then switch between raw tab numbers and MusicScene view.
-          </p>
-        </div>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {/* Centered Header */}
+      <div className="max-w-2xl mx-auto text-center mb-6 sm:mb-7">
+        <span className="inline-block text-[11px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-2.5">
+          The MusicScene Difference
+        </span>
+        <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+          Why Raw Tabs Leave You Stuck
+        </h2>
+        <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Click any chord to hear it live, then switch between raw tab numbers and MusicScene view.
+        </p>
+      </div>
 
-        {/* Interactive Comparison Card */}
-        <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-lg">
+      {/* Interactive Comparison Card */}
+      <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-lg">
           {/* Top Controls Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
             {/* Song Switcher */}
@@ -224,11 +220,11 @@ export default function TabVsTheoryBridge() {
           )}
 
           {/* Bottom Play & Full Breakdown Row */}
-          <div className="mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleTogglePlayProgression}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+              className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-2"
             >
               <span>{isPlayingProgression ? '⏹ Stop Progression' : '▶ Play Progression'}</span>
             </button>
@@ -241,8 +237,7 @@ export default function TabVsTheoryBridge() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -2,6 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
+import HomePageDeck from '@/components/Home/HomePageDeck';
+import HomePageSlide from '@/components/Home/HomePageSlide';
 import HomeHero from '@/components/Home/HomeHero';
 import TabVsTheoryBridge from '@/components/Home/TabVsTheoryBridge';
 import InteractiveToolsSection from '@/components/Home/InteractiveToolsSection';
@@ -40,22 +42,63 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <Layout>
-      <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors">
-        {/* 1. Focused Hero + Live Catalog Search + 3 Journey Doors */}
-        <HomeHero />
+      <HomePageDeck>
+        {/* Page 1: Focused Hero + Live Catalog Search + 3 Journey Doors */}
+        <HomePageSlide
+          id="hero"
+          initialVisible={true}
+          nextId="how-it-works"
+          nextLabel="Next: See Why Tabs Leave You Stuck"
+          surfaceClassName="bg-slate-50 dark:bg-slate-950"
+        >
+          <HomeHero />
+        </HomePageSlide>
 
-        {/* 2. Interactive Tab vs. Theory Bridge ("The Aha Moment") */}
-        <TabVsTheoryBridge />
+        {/* Page 2: Interactive Tab vs. Theory Bridge ("The Aha Moment") */}
+        <HomePageSlide
+          id="how-it-works"
+          nextId="interactive-tools"
+          nextLabel="Next: Pick Up Your Guitar & Play"
+          surfaceClassName="bg-white dark:bg-slate-900"
+        >
+          <TabVsTheoryBridge />
+        </HomePageSlide>
 
-        {/* 3. Flagship Interactive Practice Gym (Tuner, Sight-Reading, Note Hunt, Circle of Fifths) */}
-        <InteractiveToolsSection />
+        {/* Page 3: Flagship Interactive Practice Gym */}
+        <HomePageSlide
+          id="interactive-tools"
+          nextId="song-spotlight"
+          nextLabel="Next: Start With an Iconic Song"
+          surfaceClassName="bg-slate-100/80 dark:bg-slate-950"
+        >
+          <InteractiveToolsSection />
+        </HomePageSlide>
 
-        {/* 4. Curated Song Spotlight */}
-        <CuratedSongSpotlight />
+        {/* Page 4: Curated Song Spotlight */}
+        <HomePageSlide
+          id="song-spotlight"
+          nextId="takeaway"
+          nextLabel="Next: Grab the Free Cheat Sheet"
+          surfaceClassName="bg-white dark:bg-slate-900"
+        >
+          <CuratedSongSpotlight />
+        </HomePageSlide>
 
-        {/* 5. Free Takeaway & Weekly Digest */}
-        <section className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 transition-colors">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Page 5: Free Takeaway & Weekly Digest */}
+        <HomePageSlide
+          id="takeaway"
+          surfaceClassName="bg-gradient-to-b from-slate-50 to-amber-50/40 dark:from-slate-950 dark:to-slate-900 border-b-0"
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="inline-block text-[11px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-2.5">
+                Keep Practicing Offline
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+                Take MusicScene to Your Music Stand
+              </h2>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
               {/* Left Card: Free 3-Page Fretboard Cheat Sheet */}
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
@@ -63,9 +106,9 @@ export default function HomePage() {
                   <span className="inline-block text-[11px] font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full mb-3">
                     Free Desk Reference
                   </span>
-                  <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
                     Grab the Free 3-Page Fretboard Cheat Sheet
-                  </h2>
+                  </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                     Keep our high-resolution fretboard map, interval shapes, and CAGED chord patterns right on your music stand. Instant PDF download, 100% free.
                   </p>
@@ -99,8 +142,8 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </HomePageSlide>
+      </HomePageDeck>
     </Layout>
   );
 }
