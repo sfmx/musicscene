@@ -3,19 +3,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
 import HomeHero from '@/components/Home/HomeHero';
+import TabVsTheoryBridge from '@/components/Home/TabVsTheoryBridge';
 import InteractiveToolsSection from '@/components/Home/InteractiveToolsSection';
-import WhatsNewSection from '@/components/Home/WhatsNewSection';
-import HomeSongExplorer from '@/components/Home/HomeSongExplorer';
-import WhySongsWorkSpotlight from '@/components/Home/WhySongsWorkSpotlight';
-import TheoryCurriculumSection from '@/components/Home/TheoryCurriculumSection';
-import HomeStageNavigator from '@/components/Home/HomeStageNavigator';
+import CuratedSongSpotlight from '@/components/Home/CuratedSongSpotlight';
+import NewsletterSignup from '@/components/Revenue/NewsletterSignup';
 
 export const metadata: Metadata = {
-  title: 'MusicScene — Stop Memorizing Tabs. Start Understanding Music.',
-  description: 'Bridge the gap between mechanical guitar tabs and abstract theory. 230+ iconic song analyses, interactive fretboard trainer & note hunt, progression jam player, and free printable fretboard cheat sheet.',
+  title: 'MusicScene | Stop Memorizing Tabs. Start Understanding Music.',
+  description:
+    'Bridge the gap between guitar tabs and music theory. Free online guitar tuner, real-instrument mic sight-reading trainer, 250+ iconic song breakdowns, and free fretboard cheat sheet.',
   openGraph: {
-    title: 'MusicScene — Stop Memorizing Tabs. Start Understanding Music.',
-    description: 'Bridge the gap between guitar tabs and music theory. 230+ song breakdowns, interactive fretboard tools, and free cheat sheet.',
+    title: 'MusicScene | Stop Memorizing Tabs. Start Understanding Music.',
+    description:
+      'Bridge the gap between guitar tabs and music theory. 250+ song breakdowns, online guitar tuner, mic sight-reading trainer, and free cheat sheet.',
     url: 'https://musicscene.com.au',
     siteName: 'MusicScene',
     images: [
@@ -30,8 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MusicScene — Stop Memorizing Tabs. Start Understanding Music.',
-    description: '230+ song breakdowns, interactive fretboard note hunt game, progression jam player, and free cheat sheet.',
+    title: 'MusicScene | Stop Memorizing Tabs. Start Understanding Music.',
+    description:
+      '250+ song breakdowns, online guitar tuner, real-instrument sight-reading trainer, and free cheat sheet.',
     images: ['https://musicscene.com.au/images/og-default.png'],
   },
 };
@@ -39,62 +40,63 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <Layout>
-      <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors snap-y snap-proximity scroll-smooth">
-        {/* Subtle Floating Page Stage Navigator (Desktop) */}
-        <HomeStageNavigator />
-
-        {/* 1. Hero Section: The Tab vs. Theory Bridge & Above-the-Fold Content Showcase */}
+      <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors">
+        {/* 1. Focused Hero + Live Catalog Search + 3 Journey Doors */}
         <HomeHero />
 
-        {/* 2. What's New: Fresh Masterclasses & Scheduled Newsletter */}
-        <WhatsNewSection />
+        {/* 2. Interactive Tab vs. Theory Bridge ("The Aha Moment") */}
+        <TabVsTheoryBridge />
 
-        {/* 3. Interactive Practice Tools Suite Showcase */}
+        {/* 3. Flagship Interactive Practice Gym (Tuner, Sight-Reading, Note Hunt, Circle of Fifths) */}
         <InteractiveToolsSection />
 
-        {/* 4. Direct Song Analysis Library & Interactive Search/Filter Engine */}
-        <HomeSongExplorer />
+        {/* 4. Curated Song Spotlight */}
+        <CuratedSongSpotlight />
 
-        {/* 4. "Why Songs Work" Curated Harmonic Secrets Spotlight */}
-        <WhySongsWorkSpotlight />
+        {/* 5. Free Takeaway & Weekly Digest */}
+        <section className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 transition-colors">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              {/* Left Card: Free 3-Page Fretboard Cheat Sheet */}
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                <div>
+                  <span className="inline-block text-[11px] font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full mb-3">
+                    Free Desk Reference
+                  </span>
+                  <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                    Grab the Free 3-Page Fretboard Cheat Sheet
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                    Keep our high-resolution fretboard map, interval shapes, and CAGED chord patterns right on your music stand. Instant PDF download, 100% free.
+                  </p>
+                </div>
 
-        {/* 5. Music Theory Curriculum Matrix */}
-        <TheoryCurriculumSection />
+                <div className="space-y-3">
+                  <Link
+                    href="/downloads/fretboard-cheat-sheet"
+                    className="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm text-center shadow-sm transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <span>📄 Download Free Fretboard PDF</span>
+                  </Link>
+                  <div className="text-center">
+                    <Link
+                      href="/lessons/theory/cheat-sheets"
+                      className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                    >
+                      Or browse all printable theory cheat sheets →
+                    </Link>
+                  </div>
+                </div>
+              </div>
 
-        {/* 6. Final Conversion & Practice CTA */}
-        <section className="py-24 bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950 relative overflow-hidden border-t border-slate-200 dark:border-slate-800 transition-colors">
-          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-500 via-transparent to-transparent pointer-events-none" />
-          
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/20 mb-6 inline-block">
-              Start Your Fretboard Transformation
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight mb-6">
-              Ready to Understand What You Play?
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              Join thousands of guitarists learning how iconic songs really work. Jump into our interactive tools, search 100+ song breakdowns, or grab the free 3-page fretboard cheat sheet.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link
-                href="/lessons/practice/fretboard-trainer"
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl shadow-xl shadow-amber-500/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-base inline-flex items-center justify-center gap-2"
-              >
-                <span>🎯 Play Fretboard Note Hunt</span>
-              </Link>
-              <Link
-                href="/downloads/fretboard-cheat-sheet"
-                className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold rounded-xl border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-base inline-flex items-center justify-center gap-2 shadow-xs"
-              >
-                <span>📄 Download Free Fretboard PDF</span>
-              </Link>
-              <Link
-                href="/lessons/songs/song-analysis"
-                className="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-slate-200/60 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold rounded-xl border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 transition-all duration-200 text-base inline-flex items-center justify-center gap-2"
-              >
-                <span>Browse All Songs ➔</span>
-              </Link>
+              {/* Right Card: Weekly Digest Signup */}
+              <div className="flex flex-col justify-center">
+                <NewsletterSignup
+                  variant="inline"
+                  heading="Get 1 Song Secret Every Week"
+                  subtext="Fresh song breakdowns, fretboard tips, and new tools delivered to your inbox."
+                />
+              </div>
             </div>
           </div>
         </section>
